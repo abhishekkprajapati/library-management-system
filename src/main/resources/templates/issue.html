@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Book - Library Management System</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; font-family: Arial, Helvetica, sans-serif; background: #f4f6f9; color: #222; }
+        .navbar { min-height: 70px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 35px; }
+        .navbar h2 { margin: 0; font-size: 24px; }
+        .logout { color: #667eea; background: white; text-decoration: none; padding: 10px 18px; border-radius: 7px; font-weight: bold; }
+        .container { width: 90%; max-width: 650px; margin: 55px auto; background: white; padding: 35px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10); }
+        h1 { font-size: 32px; margin: 0 0 25px; color: #171717; }
+        .subtitle { color: #777; margin-bottom: 30px; line-height: 1.5; }
+        .error-message { background: #ffe8e8; color: #c62828; border: 1px solid #ffcaca; padding: 13px; border-radius: 7px; margin-bottom: 20px; font-size: 14px; }
+        .form-group { margin-bottom: 22px; }
+        label { display: block; font-weight: bold; margin-bottom: 9px; font-size: 15px; }
+        input { width: 100%; padding: 13px; border: 1px solid #d2d2d2; border-radius: 8px; font-size: 16px; background: white; transition: 0.2s; }
+        input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.13); }
+        .help-text { display: block; color: #777; font-size: 12px; margin-top: 6px; }
+        .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+        .btn { display: inline-block; border: none; border-radius: 8px; padding: 13px 24px; font-size: 16px; text-decoration: none; text-align: center; cursor: pointer; transition: 0.2s; }
+        .issue-btn { background: #667eea; color: white; }
+        .issue-btn:hover { background: #5568d9; transform: translateY(-1px); }
+        .back-btn { background: #777; color: white; }
+        .back-btn:hover { background: #555; }
+        footer { text-align: center; color: #888; padding: 20px; font-size: 13px; }
+    </style>
+</head>
+<body>
+<header class="navbar">
+    <h2>📚 Library Management System</h2>
+    <a href="/logout" class="logout">Logout</a>
+</header>
+<main class="container">
+    <h1>📥 Issue Book</h1>
+    <p class="subtitle">Enter the registered member ID, book ID and issue date to issue a book from the library.</p>
+    <div th:if="${error != null}" class="error-message" role="alert" th:text="${error}"></div>
+    <form th:action="@{/issue/save}" th:object="${issue}" method="post">
+        <div class="form-group">
+            <label for="memberId">Member ID</label>
+            <input type="number" id="memberId" th:field="*{memberId}" placeholder="Enter member ID" min="1" required>
+            <small class="help-text">Enter the ID of an existing library member.</small>
+        </div>
+        <div class="form-group">
+            <label for="bookId">Book ID</label>
+            <input type="number" id="bookId" th:field="*{bookId}" placeholder="Enter book ID" min="1" required>
+            <small class="help-text">Enter the ID of an existing book.</small>
+        </div>
+        <div class="form-group">
+            <label for="issueDate">Issue Date</label>
+            <input type="date" id="issueDate" th:field="*{issueDate}" required>
+        </div>
+        <div class="buttons">
+            <button type="submit" class="btn issue-btn">📥 Issue Book</button>
+            <a href="/issue/list" class="btn back-btn">← Back to Issued Books</a>
+        </div>
+    </form>
+</main>
+<footer>© 2026 Library Management System</footer>
+</body>
+</html>

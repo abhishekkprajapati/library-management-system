@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add User Account</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; }
+        .navbar { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px 40px; font-size: 25px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .container { width: 500px; margin: 60px auto; background: white; padding: 35px; border-radius: 18px; box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+        h1 { text-align: center; margin-top: 0; margin-bottom: 30px; color: #333; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #444; }
+        input, select { width: 100%; padding: 13px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; outline: none; }
+        .buttons { display: flex; gap: 10px; margin-top: 25px; }
+        button, .back-btn { flex: 1; padding: 13px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; }
+        .save-btn { background: #667eea; color: white; }
+        .back-btn { background: #777; color: white; }
+    </style>
+</head>
+<body>
+<div class="navbar">📚 Library Management System</div>
+<div class="container">
+    <h1>👤 Add User Account</h1>
+    <form action="/users/save" method="post">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+        <div class="form-group">
+            <label for="role">Role</label>
+            <select id="role" name="role" required>
+                <option value="">Select Role</option>
+                <option value="ADMIN">ADMIN</option>
+                <option value="LIBRARIAN">LIBRARIAN</option>
+                <option value="USER">USER</option>
+            </select>
+        </div>
+        <div class="buttons">
+            <button type="submit" class="save-btn">Create Account</button>
+            <a href="/users" class="back-btn">Back</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

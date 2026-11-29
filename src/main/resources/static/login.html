@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management - Login</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .login-container {
+            width: 900px; min-height: 560px; display: flex; background: white;
+            border-radius: 25px; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.30);
+        }
+        .left-section {
+            width: 50%; position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.60)),
+            url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80");
+            background-size: cover; background-position: center; display: flex; align-items: flex-end;
+        }
+        .left-content { color: white; padding: 45px; }
+        .left-content h1 { font-size: 34px; margin: 0 0 15px; }
+        .left-content p { font-size: 16px; line-height: 1.6; margin: 0; }
+        .right-section { width: 50%; padding: 60px 55px; display: flex; flex-direction: column; justify-content: center; }
+        .logo { font-size: 42px; text-align: center; margin-bottom: 10px; }
+        .right-section h2 { text-align: center; font-size: 32px; color: #222; margin: 0 0 8px; }
+        .subtitle { text-align: center; color: #888; margin-bottom: 35px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #444; }
+        .form-group input {
+            width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15); }
+        .login-btn {
+            width: 100%; padding: 15px; border: none; border-radius: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2); color: white;
+            font-size: 17px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35); }
+        .register-link { text-align: center; margin-top: 18px; font-size: 14px; color: #555; }
+        .register-link a { color: #667eea; font-weight: bold; text-decoration: none; }
+        .footer { text-align: center; color: #999; font-size: 13px; margin-top: 20px; }
+        @media (max-width: 800px) {
+            .login-container { width: 92%; min-height: auto; }
+            .left-section { display: none; }
+            .right-section { width: 100%; padding: 45px 30px; }
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <div class="left-section">
+        <div class="left-content">
+            <h1>Welcome to Library</h1>
+            <p>Discover, manage and organize your library with a modern Library Management System.</p>
+        </div>
+    </div>
+    <div class="right-section">
+        <div class="logo">📚</div>
+        <h2>Login</h2>
+        <div class="subtitle">Welcome back to Library Management</div>
+        <form action="/login" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+        <div class="register-link">
+            Don't have an account? <a href="/register">Register here</a>
+        </div>
+        <div class="footer">Library Management System © 2026</div>
+    </div>
+</div>
+</body>
+</html>

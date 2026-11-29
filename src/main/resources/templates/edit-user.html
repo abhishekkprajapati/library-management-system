@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User - Library Management</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; }
+        header { background: #667eea; color: white; padding: 18px 40px; font-size: 24px; font-weight: bold; }
+        .container { width: 500px; margin: 60px auto; background: white; padding: 35px; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+        h1 { text-align: center; margin-bottom: 30px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 7px; font-size: 15px; }
+        button { width: 100%; padding: 13px; background: #667eea; color: white; border: none; border-radius: 7px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .back { display: block; text-align: center; margin-top: 15px; text-decoration: none; color: #555; }
+    </style>
+</head>
+<body>
+<header>📚 Library Management System</header>
+<div class="container">
+    <h1>✏️ Edit User</h1>
+    <form th:action="@{/users/update/{id}(id=${user.id})}" th:object="${user}" method="post">
+        <label>Username</label>
+        <input type="text" th:field="*{username}" placeholder="Enter username" required>
+        <label>New Password (leave blank to keep existing)</label>
+        <input type="password" name="password" placeholder="Enter new password">
+        <label>Role</label>
+        <select th:field="*{role}" required>
+            <option value="USER">USER</option>
+            <option value="LIBRARIAN">LIBRARIAN</option>
+            <option value="ADMIN">ADMIN</option>
+        </select>
+        <button type="submit">Update User</button>
+    </form>
+    <a href="/users" class="back">← Back to Users</a>
+</div>
+</body>
+</html>
